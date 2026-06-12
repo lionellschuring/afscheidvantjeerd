@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beelden van Tjeerd</title>
+  <meta name="description" content="Help mee een herinneringsvideo voor Tjeerd Bartels te maken. Stuur je foto's en video's met Tjeerd erin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --ink: #2c2a27;
+      --ink-soft: #6b655c;
+      --accent: #c97b4a;
+      --accent-deep: #b1633a;
+      --accent-soft: #f6e7da;
+      --line: #ece2d4;
+      --card: #ffffff;
+      --shadow: 0 20px 45px -30px rgba(120, 80, 45, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(2rem, 6vw, 3.5rem) clamp(1.3rem, 5vw, 2rem) 3.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.6rem;
+    }
+
+    .photo {
+      width: 100%;
+      margin: 0 0 1.8rem;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--accent-soft);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--accent-deep);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 7vw, 2.9rem);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.9rem;
+    }
+    h1 .name { color: var(--accent-deep); }
+
+    .lead {
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+      max-width: 27rem;
+      margin: 0 auto;
+    }
+
+    /* Blokken */
+    .block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(1.4rem, 5vw, 2rem);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.3rem;
+    }
+
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.45rem;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.01em;
+    }
+
+    p { margin-bottom: 0.9rem; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--ink-soft); }
+
+    .checklist { list-style: none; }
+    .checklist li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 0.7rem;
+      font-size: 1.02rem;
+    }
+    .checklist li:last-child { margin-bottom: 0; }
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.18em;
+      width: 1.2rem;
+      height: 1.2rem;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b1633a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-size: 0.78rem;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* Stappen / versturen */
+    .steps { display: grid; gap: 1.1rem; margin-top: 0.4rem; }
+    .step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .step .num {
+      flex: none;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step .body { padding-top: 0.1rem; }
+    .step h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+    .step p { font-size: 0.97rem; color: var(--ink-soft); margin-bottom: 0; }
+    .email { color: var(--accent-deep); font-weight: 600; word-break: break-word; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      flex: 1 1 auto;
+      text-align: center;
+      padding: 0.85rem 1.3rem;
+      border-radius: 14px;
+      font-size: 0.97rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn.primary {
+      background: var(--accent-deep);
+      color: #fff;
+      box-shadow: 0 10px 22px -12px rgba(177, 99, 58, 0.8);
+    }
+    .btn.primary:hover { background: #9c552f; transform: translateY(-2px); }
+    .btn.secondary {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+    }
+    .btn.secondary:hover { background: #f0dac8; transform: translateY(-2px); }
+
+    .note {
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+      max-width: 28rem;
+      margin: 2rem auto 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.2rem;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+    }
+    footer .heart { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="photo"><img src="tjeerd.png" alt="Tjeerd Bartels" /></div>
+
+      <span class="kicker">Help je mee?</span>
+      <h1>Laten we samen<br />een film maken<br />over <span class="name">Tjeerd</span></h1>
+      <p class="lead">
+        Jij hebt vast een foto of filmpje van hem. Samen maken we daar
+        iets moois van om naar terug te kijken.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2>Wat zoeken we?</h2>
+      <p class="muted">
+        Elk klein moment telt. Oud, recent, scherp of wazig — het mag allemaal.
+      </p>
+      <ul class="checklist">
+        <li>Foto's en video's waar Tjeerd op staat</li>
+        <li>Het liefst beelden waarin je zijn stem hoort</li>
+        <li>Hoe meer, hoe beter — we kunnen niet genoeg krijgen</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>Zo stuur je het op</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div class="body">
+            <h3>Klein? Mail het gewoon</h3>
+            <p>Voeg je foto's en filmpjes toe als bijlage en stuur ze naar <span class="email">ilsedevries@hotmail.com</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div class="body">
+            <h3>Te groot? Via WeTransfer</h3>
+            <p>Maak een gratis WeTransfer-link aan en stuur die naar hetzelfde mailadres. Wij halen het daar op.</p>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="mailto:ilsedevries@hotmail.com?subject=Beelden%20van%20Tjeerd">Stuur een mail</a>
+        <a class="btn secondary" href="https://wetransfer.com" target="_blank" rel="noopener">Open WeTransfer</a>
+      </div>
+    </div>
+
+    <p class="note">
+      Twijfel je of iets bruikbaar is? Stuur het toch maar. We zijn blij met
+      elk beeld en elk geluid van hem. Dankjewel ❤
+    </p>
+
+    <footer>
+      Voor Tjeerd Bartels <span class="heart">&#9829;</span>
+    </footer>
+  </div>
+</body>
+</html>
